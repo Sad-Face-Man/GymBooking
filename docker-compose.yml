@@ -1,0 +1,30 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:14
+    container_name: gymbooking-db
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # (опционально) открыть порт БД наружу, если нужно подключаться извне:
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    container_name: gymbooking-web
+    # Команда запуска не указана, т.к. CMD задан в Dockerfile (Gunicorn)
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    env_file: .env
+    # (опционально) том с кодом для разработки (не использовать в продакшене):
+    # volumes:
+    #   - .:/app
+
+volumes:
+  postgres_data:

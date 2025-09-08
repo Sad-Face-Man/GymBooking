@@ -62,6 +62,7 @@ SPECTACULAR_SETTINGS = {'TITLE': 'Simple Sports Hall Booking API','VERSION': '1.
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -71,6 +72,8 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'config.urls'
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 TEMPLATES = [
     {
