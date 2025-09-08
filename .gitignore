@@ -1,0 +1,50 @@
+cat > .gitignore << 'EOF'
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+*.log
+
+# Виртуальные окружения
+venv/
+.venv/
+env/
+ENV/
+
+# Django / проект
+db.sqlite3
+*.sqlite3
+/staticfiles/
+/media/
+/local_settings.py
+
+# ENV и ключи
+#.env
+#.env.*
+#*.pem
+
+# Тесты/покрытие
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Если есть фронтенд рядом
+node_modules/
+dist/
+build/
+
+# Кеш миграций
+*/migrations/__pycache__/
+EOF
