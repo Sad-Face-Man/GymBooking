@@ -1,9 +1,12 @@
 from rest_framework import viewsets, permissions, filters
 from .models import Facility, Hall
 from .serializers import FacilitySerializer, HallSerializer
+from rest_framework.permissions import AllowAny
+from rest_framework.viewsets import ReadOnlyModelViewSet
 
 
 class FacilityViewSet(viewsets.ReadOnlyModelViewSet):
+    authentication_classes: list = []
     queryset = Facility.objects.all()
     serializer_class = FacilitySerializer
     filter_backends = [filters.SearchFilter]
@@ -11,6 +14,7 @@ class FacilityViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class HallViewSet(viewsets.ReadOnlyModelViewSet):
+    authentication_classes: list = []
     queryset = Hall.objects.all()
     serializer_class = HallSerializer
 

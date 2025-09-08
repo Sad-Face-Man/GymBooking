@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Sports Hall Booking — Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="/static/frontend/app.css" rel="stylesheet" />
+</head>
+<body>
+<header class="topbar">
+  <h1>Sports Hall Booking</h1>
+  <div id="authBox">
+    <div id="authLoggedOut">
+      <input id="email" type="email" placeholder="email" />
+      <input id="password" type="password" placeholder="пароль" />
+      <button id="btnLogin">Войти</button>
+      <button id="btnRegister" title="Требуется эндпоинт регистрации">Регистрация</button>
+    </div>
+    <div id="authLoggedIn" class="hidden">
+      <span id="meInfo"></span>
+      <button id="btnLogout">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<main class="grid">
+  <!-- Каталог -->
+  <section class="card">
+    <h2>Каталог</h2>
+    <div class="row">
+      <label>Объект:</label>
+      <select id="facilitySelect"></select>
+    </div>
+    <div class="row">
+      <label>Зал:</label>
+      <select id="hallSelect"></select>
+    </div>
+    <div class="row">
+      <label>Дата:</label>
+      <input id="dateInput" type="date" />
+      <button id="btnLoadSlots">Показать слоты</button>
+    </div>
+    <div id="slotsList" class="list"></div>
+  </section>
+
+  <!-- Бронирование -->
+  <section class="card">
+    <h2>Мои бронирования</h2>
+    <div class="row">
+      <label>Фильтр по дате:</label>
+      <input id="bookDateFilter" type="date" />
+      <button id="btnLoadBookings">Обновить</button>
+    </div>
+    <div id="bookingsList" class="list"></div>
+  </section>
+
+  <!-- Админ -->
+  <section class="card">
+    <h2>Админ-панель</h2>
+    <p class="muted">Доступна только для admin (is_staff).</p>
+    <details>
+      <summary>Создать слот</summary>
+      <div class="row">
+        <label>Зал:</label>
+        <select id="adminHall"></select>
+      </div>
+      <div class="row">
+        <label>Начало:</label>
+        <input id="adminStart" type="datetime-local" />
+      </div>
+      <div class="row">
+        <label>Конец:</label>
+        <input id="adminEnd" type="datetime-local" />
+      </div>
+      <button id="btnAdminCreateSlot">Создать слот</button>
+    </details>
+
+    <details>
+      <summary>Управление слотом</summary>
+      <div class="row">
+        <label>slotId:</label>
+        <input id="adminSlotId" placeholder="UUID слота" />
+      </div>
+      <div class="row">
+        <label>Статус:</label>
+        <select id="adminSlotStatus">
+          <option value="open">open</option>
+          <option value="blocked">blocked</option>
+        </select>
+      </div>
+      <button id="btnAdminPatchSlot">Сменить статус</button>
+      <button id="btnAdminDeleteSlot" class="danger">Удалить слот</button>
+    </details>
+    <div id="adminMsg" class="muted"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span id="msg" class="muted"></span>
+</footer>
+
+<script src="/static/frontend/app.js"></script>
+</body>
+</html>
